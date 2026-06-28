@@ -95,8 +95,527 @@ const languages = [
   { id: "te", label: "తెలుగు" },
 ];
 
+const prdSections = [
+  {
+    id: "brief",
+    nav: "Vision",
+    screen: "welcome",
+    number: "01",
+    title: "Guidance built into every money decision",
+    proof: "Welcome screen",
+    bullets: [
+      "The original Saathi app already had strong mobile surfaces: account, goals, borrow, rewards, health, documents, KYC, and settings.",
+      "The planned improvement is not a separate education module. It gives help at the exact moment a user makes a money decision.",
+      "The six embedded ideas turn common actions into short, contextual guidance.",
+      "The product goal is simple: help users save smarter, borrow responsibly, and feel in control.",
+    ],
+    changes: [
+      ["What changed", "Moved financial education into the existing product flows instead of asking users to visit a separate education area."],
+      ["Why changed", "A beginner needs the explanation beside the decision, not after they leave the flow."],
+      ["What was added", "Saathi Tip cards, info chips, bottom-sheet explainers, audio explainers, safety strips, and simple examples."],
+      ["Why it matters", "These reusable components make guidance consistent without redesigning every screen from scratch."],
+    ],
+    metrics: [
+      ["Activation", "First guided action completed"],
+      ["Clarity", "Explanation marked helpful"],
+      ["Trust", "KYC or safety flow completed"],
+      ["Habit", "Weekly return to goals or health"],
+    ],
+    why: "The case shows product judgment: improve customer understanding without breaking the app people already use.",
+  },
+  {
+    id: "onboarding",
+    nav: "Onboarding",
+    screen: "how",
+    number: "02",
+    title: "Explain the product before asking for trust",
+    proof: "How Saathi works",
+    bullets: [
+      "The second welcome page is where Saathi earns permission to guide the user.",
+      "Instead of dropping users into financial tools, it explains the core promise: save in small amounts, track goals, and earn rewards.",
+      "Language choice and audio support make the walkthrough accessible for users who are not confident with finance apps.",
+      "This moment sets the tone for the whole product: simple, local, and action-oriented.",
+    ],
+    changes: [
+      ["What changed", "Onboarding becomes a confidence-building product step instead of a decorative intro."],
+      ["Why changed", "Users are more likely to trust later money prompts when they first understand how Saathi helps."],
+      ["What was added", "Plain-language walkthrough cards, voice playback, local language entry points, and progressive disclosure."],
+      ["Why it matters", "The user understands the product before facing KYC, goals, loans, or financial health scoring."],
+    ],
+    metrics: [
+      ["Activation", "How-it-works completed"],
+      ["Accessibility", "Language or audio used"],
+      ["Confidence", "User starts first guided task"],
+      ["Risk", "Drop-off before Home"],
+    ],
+    why: "This is the transition from a friendly app to a trusted financial companion.",
+  },
+  {
+    id: "account",
+    nav: "Home",
+    screen: "home",
+    number: "03",
+    title: "Make the dashboard teach, not just display",
+    proof: "Account and home dashboard",
+    bullets: [
+      "The original account/home flow showed balance, goals, financial health, language, and tips.",
+      "For new users, those features can still feel like disconnected finance widgets.",
+      "The improvement adds trust-building explainers during onboarding and account setup.",
+      "Each explainer answers what the feature does, why it is safe, and what the next action is.",
+    ],
+    changes: [
+      ["What changed", "Home becomes a guided first session, not just a dashboard."],
+      ["Why changed", "Users with low finance confidence need reassurance before they trust balances, KYC, goals, or health scores."],
+      ["What was added", "Short 'How Saathi works' cards, Saathi Tip prompts, info chips, and voice playback."],
+      ["Why it matters", "The user can understand the app while using it, without reading a long help article."],
+    ],
+    metrics: [
+      ["North star", "Weekly confident money action"],
+      ["Activation", "Home reached after onboarding"],
+      ["Guidance", "Explainer or audio used"],
+      ["Trust risk", "Drop-off before KYC or goal creation"],
+    ],
+    why: "This proves Saathi can convert a dashboard into a guided first session.",
+  },
+  {
+    id: "goals",
+    nav: "Goals",
+    screen: "goals",
+    number: "04",
+    title: "Turn saving into a small repeatable habit",
+    proof: "Goals screen",
+    bullets: [
+      "The original goal flow helped users create saving targets and track progress.",
+      "The planned change explains what a small daily or weekly saving habit becomes over time.",
+      "Goal creation should show simple examples such as saving Rs 50 per day or Rs 1,500 per month.",
+      "The flow teaches why goals matter while the user is already motivated to create one.",
+    ],
+    changes: [
+      ["What changed", "Goal creation becomes an education moment about habit, time, and realistic contribution size."],
+      ["Why changed", "Many users understand 'save money' but not how small repeated amounts create a meaningful buffer."],
+      ["What was added", "Goal explanation chip, audio prompt, examples, and progress framing around everyday needs."],
+      ["Why it matters", "The user understands the saving habit while creating their first target."],
+    ],
+    metrics: [
+      ["Activation", "First goal created"],
+      ["Understanding", "User understands daily/monthly saving link"],
+      ["Behavior", "First contribution started"],
+      ["Retention", "Return to goal within 7 days"],
+    ],
+    why: "This shows the app can build better money habits through a useful task, not a lecture.",
+  },
+  {
+    id: "borrow",
+    nav: "Borrow",
+    screen: "borrow",
+    number: "05",
+    title: "Put responsible borrowing before conversion",
+    proof: "Borrow screen",
+    bullets: [
+      "The original borrow screen showed loan amount, approval, digital process, and flexible EMI.",
+      "The improvement adds a short decision check before the user acts on borrowing.",
+      "Users should understand EMI, interest, affordability, and repayment comfort before applying.",
+      "The product separates responsible borrowing education from conversion pressure.",
+    ],
+    changes: [
+      ["What changed", "Borrowing is framed as a decision to understand, not only an offer to accept."],
+      ["Why changed", "First-time borrowers can make harmful choices if EMI and interest are unclear."],
+      ["What was added", "Before-you-borrow card, EMI explainer, interest explainer, and comfortable repayment guidance."],
+      ["Why it matters", "The app builds trust by helping users avoid over-borrowing."],
+    ],
+    metrics: [
+      ["Education", "EMI explainer opened"],
+      ["Readiness", "Eligibility check started after explainer"],
+      ["Safety", "Comfortable EMI selected"],
+      ["Risk", "Loan flow abandonment reason"],
+    ],
+    why: "This is a high-signal PM tradeoff: responsible education before monetization.",
+  },
+  {
+    id: "rewards",
+    nav: "Rewards",
+    screen: "rewards",
+    number: "06",
+    title: "Keep motivation separate from real savings",
+    proof: "Rewards screen",
+    bullets: [
+      "The original rewards area gave users tokens, offers, and cashback-style motivation.",
+      "The planned change clarifies that rewards are not the same as savings balance.",
+      "Users should understand what they earned, why they earned it, and how it can be used.",
+      "The section protects users from confusing promotional value with real saved money.",
+    ],
+    changes: [
+      ["What changed", "Rewards clearly separate incentives, cashback, and actual savings."],
+      ["Why changed", "Customers can overestimate financial progress if rewards and savings are visually blended."],
+      ["What was added", "Reward explanation cards, token definition, cashback explainer, and distinction from savings balance."],
+      ["Why it matters", "This keeps motivation high without misleading the user about their money."],
+    ],
+    metrics: [
+      ["Understanding", "User understands rewards are separate from savings"],
+      ["Engagement", "Reward detail opened"],
+      ["Behavior", "Rewards used appropriately"],
+      ["Risk", "Support questions about token value"],
+    ],
+    why: "This shows customer-first thinking: motivate behavior without creating financial confusion.",
+  },
+  {
+    id: "health",
+    nav: "Health",
+    screen: "health",
+    number: "07",
+    title: "Make financial health feel coachable",
+    proof: "Financial health score",
+    bullets: [
+      "The original health score helped users assess their financial wellness.",
+      "The change turns the score into coaching: what affected it, why it matters, and what to do next.",
+      "Health should connect savings habits, goal progress, repayments, and responsible borrowing.",
+      "The score must be educational, not a mysterious judgment.",
+    ],
+    changes: [
+      ["What changed", "Assessment becomes coaching with clear drivers and next actions."],
+      ["Why changed", "A score alone can feel intimidating unless users understand how to improve it."],
+      ["What was added", "Reason labels, habit explanations, improvement actions, and score meaning prompts."],
+      ["Why it matters", "Users understand how daily behavior affects their financial health."],
+    ],
+    metrics: [
+      ["Clarity", "Score explanation opened"],
+      ["Behavior", "Improvement action selected"],
+      ["Outcome", "Habit completion rate"],
+      ["Retention", "Health reviewed weekly"],
+    ],
+    why: "This gives the hiring reviewer evidence that the product can teach and change behavior.",
+  },
+  {
+    id: "support",
+    nav: "Trust",
+    screen: "more",
+    number: "08",
+    title: "Keep safety close to sensitive actions",
+    proof: "Support, documents, card, settings",
+    bullets: [
+      "The original More area contained documents, support, virtual card, language, KYC, and settings.",
+      "The planned layer makes safety and help visible where trust questions appear.",
+      "Users should see plain-language help for documents, KYC, card safety, OTP/PIN warnings, and support.",
+      "This reduces fear at sensitive moments instead of hiding answers in a support center.",
+    ],
+    changes: [
+      ["What changed", "Support and safety become contextual product surfaces, not only menu items."],
+      ["Why changed", "Users lose trust quickly when document, KYC, or card actions feel risky or unclear."],
+      ["What was added", "Safety strip, simple document explanations, help cards, settings guidance, and OTP/PIN warning."],
+      ["Why it matters", "The user can recover confidence without leaving the flow."],
+    ],
+    metrics: [
+      ["Trust", "Safety message seen"],
+      ["Support", "Self-serve answer rate"],
+      ["Completion", "Document or KYC task completed"],
+      ["Risk", "Fraud/confusion support contacts"],
+    ],
+    why: "This shows operational maturity: the product anticipates confusion and gives help at the point of risk.",
+  },
+  {
+    id: "roadmap",
+    nav: "Launch plan",
+    screen: "kyc",
+    number: "09",
+    title: "Pilot plan: validate before scaling",
+    proof: "Action plan and launch readiness",
+    bullets: [
+      "The six ideas should ship as contextual guidance across the existing V1 flows.",
+      "Private beta should validate whether users understand goals, borrowing, rewards, health, and safety better.",
+      "Reusable components keep the scope realistic: tip card, info chip, audio explainer, bottom sheet, safety strip, examples.",
+      "Future work can add deeper transaction intelligence only after clarity and trust metrics improve.",
+    ],
+    changes: [
+      ["What changed", "Roadmap priority shifts from adding more finance features to proving clarity in current flows."],
+      ["Why changed", "If users do not understand the existing app, more integrations will create more confusion."],
+      ["What was added", "Launch gates for clarity, trust, support, and weekly habit metrics."],
+      ["Why it matters", "This proves product judgment: measure customer confidence before scaling complexity."],
+    ],
+    metrics: [
+      ["Beta", "300-500 guided users"],
+      ["Clarity gate", "Helpful explanation rate"],
+      ["Trust gate", "KYC/support confusion down"],
+      ["Habit gate", "Weekly review and goal return"],
+    ],
+    why: "Contextual guidance helps users make better decisions without turning Saathi into a classroom.",
+  },
+];
+
+function decisionLabel(label) {
+  return {
+    "What changed": "Product move",
+    "Why changed": "Customer insight",
+    "What was added": "Layer added",
+    "Why it matters": "Outcome",
+  }[label] || label;
+}
+
+const summaryCopy = {
+  brief: {
+    original: "New users see many finance surfaces, but may not know what Saathi helps them do first.",
+    vision: "Keep the existing app intact and add guidance only at real decision points.",
+    output: "A calmer V1 that makes onboarding, saving, borrowing, rewards, health, and trust feel connected.",
+    signal: "Onboarding completion, first action completion, and helpful-explanation rate improve together.",
+  },
+  onboarding: {
+    original: "A first-time user may not know what Saathi does, whether it is safe, or how to use it in their language.",
+    vision: "Start with language, voice, and simple safety before asking for financial action.",
+    output: "User understands the product promise and reaches Home with enough context to continue.",
+    signal: "Onboarding continue rate, language selection, voice usage, and first action completion.",
+  },
+  account: {
+    original: "Home showed useful widgets, but the relationship between balance, goals, health, and KYC was not obvious.",
+    vision: "Use Home as the command center: current state, next action, and trust prompt in one place.",
+    output: "User can answer what is happening and what to do next without hunting through tabs.",
+    signal: "Home-to-goal, Home-to-KYC, tip interaction, and support confusion rate.",
+  },
+  goals: {
+    original: "Goal creation existed, but saving could still feel abstract for a beginner.",
+    vision: "Show the practical value of a small repeatable amount at the point of goal creation.",
+    output: "User sees how a daily action becomes a monthly target.",
+    signal: "First goal created, first contribution, repeat goal visit, and reminder response.",
+  },
+  borrow: {
+    original: "Borrow surfaced a loan offer before fully grounding repayment understanding.",
+    vision: "Put EMI, interest, and comfort range before eligibility action.",
+    output: "User understands affordability before starting a loan flow.",
+    signal: "EMI explainer opens, eligibility starts after explainer, and abandonment reason quality.",
+  },
+  rewards: {
+    original: "Rewards motivated users, but rewards, cashback, and real savings could be mentally mixed.",
+    vision: "Separate incentive value from actual savings while keeping the reward loop motivating.",
+    output: "User knows what they earned and what is still their saved money.",
+    signal: "Reward detail opens, cashback explainer usage, and fewer token-value questions.",
+  },
+  health: {
+    original: "Financial Health gave a score, but a score without explanation can feel like a judgment.",
+    vision: "Connect the score to habits the user can actually improve.",
+    output: "User sees why the score changed and which action can improve it.",
+    signal: "Score detail opens, improvement action selected, and weekly health review.",
+  },
+  support: {
+    original: "More grouped important services, but sensitive actions still needed clearer safety context.",
+    vision: "Keep documents, KYC, card, settings, and help close to plain-language trust cues.",
+    output: "User can find help and complete sensitive tasks without feeling exposed.",
+    signal: "Document/KYC completion, safety message views, and fewer avoidable support contacts.",
+  },
+  roadmap: {
+    original: "Week 0-1: audit current flows, define target users, list assumptions, and align success metrics with design, engineering, compliance, and support.",
+    vision: "Week 2-3: run 8-12 user research sessions, finalize requirements, prioritize the guidance components, and lock MVP scope.",
+    output: "Week 4-6: build the contextual guidance layer, QA key flows, and run a private beta with onboarding, goals, borrow, rewards, health, KYC, and support tasks.",
+    signal: "Launch gate: improve onboarding completion, first goal creation, explainer usefulness, KYC completion, and reduce avoidable support confusion.",
+  },
+};
+
+function getSectionSummary(section) {
+  const copy = summaryCopy[section.id];
+  if (section.id === "roadmap") {
+    return [
+      ["Discover", copy.original],
+      ["Define", copy.vision],
+      ["Build + beta", copy.output],
+      ["Launch gate", copy.signal],
+    ];
+  }
+
+  return [
+    ["User problem", copy.original],
+    ["Product decision", copy.vision],
+    ["UX intervention", copy.output],
+    ["Success metric", copy.signal],
+  ];
+}
+
 function App() {
-  const [screen, setScreen] = useState("welcome");
+  const [activeSection, setActiveSection] = useState(prdSections[0].id);
+  const [isAtDocumentEnd, setIsAtDocumentEnd] = useState(false);
+  const [syncVersion, setSyncVersion] = useState(0);
+  const [deviceScale, setDeviceScale] = useState(0.74);
+  const prdScrollRef = useRef(null);
+  const prototypePanelRef = useRef(null);
+  const sectionRefs = useRef({});
+  const navItemRefs = useRef({});
+  const activePrd = prdSections.find((section) => section.id === activeSection) || prdSections[0];
+  const prototypeScreen = isAtDocumentEnd ? prdSections[0].screen : activePrd.screen;
+  const prototypeControlVersion = syncVersion + (isAtDocumentEnd ? 10000 : 0);
+
+  useEffect(() => {
+    const root = prdScrollRef.current;
+    if (!root) return undefined;
+    let frame = 0;
+
+    const syncFromScroll = () => {
+      const atEnd = root.scrollTop + root.clientHeight >= root.scrollHeight - 12;
+      const marker = root.scrollTop + root.clientHeight * 0.35;
+      const current = prdSections.reduce((match, section) => {
+        const node = sectionRefs.current[section.id];
+        if (!node) return match;
+        const top = node.offsetTop - root.offsetTop;
+        return top <= marker ? section.id : match;
+      }, prdSections[0].id);
+
+      setActiveSection(current);
+      setIsAtDocumentEnd(atEnd);
+    };
+
+    const onScroll = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(syncFromScroll);
+    };
+
+    root.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      root.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    const activeTab = navItemRefs.current[activeSection];
+    const navScroller = activeTab?.parentElement;
+    if (!activeTab || !navScroller) return;
+
+    const centeredLeft = activeTab.offsetLeft - navScroller.clientWidth / 2 + activeTab.offsetWidth / 2;
+    navScroller.scrollTo({
+      left: Math.max(0, centeredLeft),
+      behavior: "smooth",
+    });
+  }, [activeSection]);
+
+  useLayoutEffect(() => {
+    const panel = prototypePanelRef.current;
+    if (!panel) return undefined;
+
+    let frame = 0;
+
+    const updateScale = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const styles = window.getComputedStyle(panel);
+        const rect = panel.getBoundingClientRect();
+        const paddingX = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+        const paddingY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+        const isNarrow = window.innerWidth <= 860;
+        const availableWidth = Math.max(180, rect.width - paddingX);
+        const visibleHeight = isNarrow ? window.innerHeight : rect.height;
+        const availableHeight = Math.max(320, visibleHeight - paddingY);
+        const maxScale = isNarrow
+          ? 0.72
+          : window.innerHeight >= 960
+            ? 0.9
+            : window.innerHeight >= 820
+              ? 0.82
+              : 0.74;
+        const nextScale = Math.min(maxScale, availableWidth / 430, availableHeight / 896);
+        const fittedScale = Math.max(0.4, Math.floor(nextScale * 100) / 100);
+
+        setDeviceScale((current) => (Math.abs(current - fittedScale) > 0.005 ? fittedScale : current));
+      });
+    };
+
+    updateScale();
+    window.addEventListener("resize", updateScale);
+
+    const resizeObserver = new ResizeObserver(updateScale);
+    resizeObserver.observe(panel);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updateScale);
+      resizeObserver.disconnect();
+    };
+  }, [activeSection]);
+
+  function jumpTo(sectionId) {
+    setActiveSection(sectionId);
+    setIsAtDocumentEnd(false);
+    setSyncVersion((version) => version + 1);
+    sectionRefs.current[sectionId]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  return (
+    <div className="prd-walkthrough">
+      <aside
+        className="prototype-panel"
+        ref={prototypePanelRef}
+        style={{ "--device-scale": deviceScale }}
+      >
+        <div className="prototype-device" aria-label="Saathi mobile prototype">
+          <SaathiMobileApp controlledScreen={prototypeScreen} controlVersion={prototypeControlVersion} />
+        </div>
+      </aside>
+
+      <section className="prd-panel">
+        <div className="prd-brand">
+          <SaathiLogo />
+        </div>
+        <header className="prd-hero">
+          <h1>SAATHI Product Vision & Requirements</h1>
+          <p>
+            A live PRD paired with the original mobile prototype. Scroll the
+            document to see how each planned product move maps to a working
+            Saathi screen.
+          </p>
+          <div className="prd-meta">
+            <span>Role: Product + UX</span>
+            <span>Stage: Concept validation</span>
+            <span>Prototype: Mobile V1</span>
+          </div>
+        </header>
+
+        <div className="prd-nav-wrap">
+          <nav className="prd-section-nav" aria-label="PRD sections">
+            {prdSections.map((section) => (
+              <button
+              key={section.id}
+              ref={(node) => {
+                navItemRefs.current[section.id] = node;
+              }}
+              className={section.id === activeSection ? "is-active" : ""}
+              onClick={() => jumpTo(section.id)}
+            >
+                {section.nav}
+              </button>
+            ))}
+          </nav>
+        </div>
+
+        <div className="prd-scroll-area" ref={prdScrollRef}>
+          {prdSections.map((section) => (
+            <article
+              id={section.id}
+              className={`prd-doc-section ${section.id === activeSection ? "is-active" : ""}`}
+              key={section.id}
+              ref={(node) => {
+                sectionRefs.current[section.id] = node;
+              }}
+            >
+              <div className="prd-section-title">
+                <span className="section-number">{section.number}</span>
+                <div>
+                  <p className="prd-eyebrow">{section.proof}</p>
+                  <h2>{section.title}</h2>
+                </div>
+              </div>
+
+              <div className="section-decision-list">
+                {getSectionSummary(section).map(([label, value]) => (
+                  <div key={`${section.id}-${label}`}>
+                    <span>{label}</span>
+                    <strong>{value}</strong>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function SaathiMobileApp({ controlledScreen = "welcome", controlVersion = 0 }) {
+  const [screen, setScreen] = useState(controlledScreen);
   const [previous, setPrevious] = useState("home");
   const [language, setLanguage] = useState("en");
   const [playing, setPlaying] = useState("");
@@ -116,6 +635,14 @@ function App() {
   const scrollRef = useRef(null);
 
   const t = copy[language];
+
+  useEffect(() => {
+    if (!controlledScreen) return;
+    setPrevious(screen);
+    setScreen(controlledScreen);
+    setSheet(null);
+    setModal(null);
+  }, [controlledScreen, controlVersion]);
 
   useLayoutEffect(() => {
     const resetScroll = () => {
