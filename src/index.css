@@ -275,7 +275,7 @@ button:focus-visible {
   grid-column: 1;
   grid-row: 1;
   display: grid;
-  grid-template-rows: 76px minmax(118px, 19vh) 52px minmax(0, 1fr);
+  grid-template-rows: 64px auto 54px minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
   position: relative;
@@ -288,7 +288,7 @@ button:focus-visible {
   z-index: 5;
   display: flex;
   align-items: center;
-  padding: 18px 28px 8px;
+  padding: 16px 28px 6px;
 }
 
 .prd-brand .flex {
@@ -305,17 +305,26 @@ button:focus-visible {
 
 .prd-hero {
   min-height: 0;
-  margin: 0 28px 6px;
+  margin: 0 28px 10px;
   border: 1px solid rgba(132, 116, 190, 0.1);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.82);
-  padding: 16px 22px 14px;
+  padding: 14px 22px 13px;
   box-shadow: 0 14px 38px rgba(17, 24, 39, 0.052);
   backdrop-filter: blur(22px);
 }
 
 .prd-hero .flex {
   margin-bottom: 12px;
+}
+
+.prd-hero-label {
+  margin: 0 0 6px;
+  color: #c423b9;
+  font-size: 10.5px;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
 }
 
 .prd-eyebrow {
@@ -331,34 +340,34 @@ button:focus-visible {
   max-width: 680px;
   margin: 0;
   color: #111827;
-  font-size: clamp(20px, 2.25vw, 30px);
+  font-size: clamp(20px, 2vw, 26px);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.12;
   letter-spacing: 0;
 }
 
 .prd-hero > p {
   max-width: 720px;
-  margin: 6px 0 0;
+  margin: 7px 0 0;
   color: #344054;
-  font-size: 12.5px;
+  font-size: 12.2px;
   font-weight: 700;
-  line-height: 1.42;
+  line-height: 1.38;
 }
 
 .prd-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 9px;
+  gap: 7px;
+  margin-top: 10px;
 }
 
 .prd-meta span {
   border-radius: 999px;
   background: #eef1f7;
-  padding: 6px 9px;
+  padding: 5px 8px;
   color: #344054;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
 }
 

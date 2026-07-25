@@ -101,11 +101,11 @@ const prdSections = [
     nav: "Vision",
     screen: "welcome",
     number: "01",
-    title: "Guidance built into every money decision",
+    title: "A respectful concept for SAATHI's existing app",
     proof: "Welcome screen",
     bullets: [
-      "The original Saathi app already had strong mobile surfaces: account, goals, borrow, rewards, health, documents, KYC, and settings.",
-      "The planned improvement is not a separate education module. It gives help at the exact moment a user makes a money decision.",
+      "SAATHI already has strong mobile surfaces: account, goals, borrow, rewards, health, documents, KYC, and settings.",
+      "This concept explores guidance at the exact moment a user makes a money decision.",
       "The six embedded ideas turn common actions into short, contextual guidance.",
       "The product goal is simple: help users save smarter, borrow responsibly, and feel in control.",
     ],
@@ -121,7 +121,7 @@ const prdSections = [
       ["Trust", "KYC or safety flow completed"],
       ["Habit", "Weekly return to goals or health"],
     ],
-    why: "The case shows product judgment: improve customer understanding without breaking the app people already use.",
+    why: "The case study shows how customer understanding can be supported without changing the app people already use.",
   },
   {
     id: "onboarding",
@@ -550,16 +550,18 @@ function App() {
           <SaathiLogo />
         </div>
         <header className="prd-hero">
-          <h1>SAATHI Product Vision & Requirements</h1>
+          <p className="prd-hero-label">Independent concept PRD</p>
+          <h1>SAATHI Concept PRD: In-App Guidance Layer</h1>
           <p>
-            A live PRD paired with the original mobile prototype. Scroll the
-            document to see how each planned product move maps to a working
-            Saathi screen.
+            A respectful case study for SAATHI's existing mobile product. This
+            document explores how contextual guidance could support onboarding,
+            saving, borrowing, rewards, health, and trust moments.
           </p>
           <div className="prd-meta">
-            <span>Role: Product + UX</span>
-            <span>Stage: Concept validation</span>
-            <span>Prototype: Mobile V1</span>
+            <span>Perspective: Product + UX</span>
+            <span>Format: Concept case study</span>
+            <span>Context: Existing SAATHI app</span>
+            <span>Scope: Guidance layer</span>
           </div>
         </header>
 
